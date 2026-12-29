@@ -17,6 +17,11 @@ For indices s, t, u put a(s,t,u) = tr(U_s V_t W_u). Then:
   unchanged by rescaling, because each product contributes each of its three scalars exactly once;
 - if all coefficients are integers, every a(s,t,u), hence every I, is an integer.
 
+An individual mixed trace a(s,t,u) with s, t, u not all equal is NOT invariant under rescaling (it picks
+up a factor a_s b_t c_u); only the balanced products I(S, sigma, tau) above are. A single trace a(t,t,t)
+is invariant. For the three schemes below whose witnesses are pair products, every single trace is an
+integer (`src/all_invariants_check.py`), so the pair form is needed there.
+
 So a non-integer value of some I proves that NO scheme equivalent under trivial symmetries
 (over Q or any extension field) has integer coefficients. Full proof: `PROOF.md`.
 
@@ -32,7 +37,7 @@ So a non-integer value of some I proves that NO scheme equivalent under trivial 
 | 4x4x8, rank 95 (Perminov) | a(6,16,16) a(16,6,6) | -39/16 (single implementation only) |
 
 The last row is marked "single implementation only" in the original result note. In this repository
-both programs evaluate it and agree; see `VERIFY-OUTPUT.md`.
+both programs evaluate it and agree; see `CHECKLIST.md`.
 
 ## What this does and does not show
 
@@ -44,11 +49,16 @@ both programs evaluate it and agree; see `VERIFY-OUTPUT.md`.
   (This rigidity statement rests on a rank computed modulo one prime: the kernel over Q can only be smaller
   or equal, so the conclusion "no extra deformations" is safe.) This computation is a single
   implementation.
-- 2x4x5:32 has 5 extra tangent directions (kernel 112 vs 107): NOT closed; the family is unexplored.
+- 2x4x5:32: the tangent-space bound (kernel 112, computed modulo one prime, which is an upper bound on the rational tangent dimension) exceeds the orbit dimension 107 by five. No deformation has been exhibited and nothing is claimed.
 - 2x8x8:96: tangent dimension not yet computed.
 - Does NOT show that the integer rank is higher than the rational rank for any shape.
-- Novelty not checked: trace invariants of this kind are classical (de Groote-type invariants); no
-  literature search was done on their use for integrality.
+- Prior art (found 29 Dec 2026): single, pair and triple traces of the per-product matrices are used for
+  the same purpose by Moran, Schwartz and Yuan, arXiv:2602.13171 (Proposition 3; they treat 3x4x7:63,
+  3x3x6:40, a 2x4x5:32 attributed to Hopcroft and Kerr, 2x4x4:26 and a complex 4x4x4:48), and in
+  characteristic-polynomial form by Berger et al., J. Comput. Appl. Math. 406 (2022) 113941, Section 5.
+  The mixed-index family I(S, sigma, tau) here is the extension of those invariants; the single-trace
+  witnesses above are of the form already in that literature. Invariants of this trace type go back to
+  de Groote (1978).
 
 ## Verify
 
@@ -85,7 +95,7 @@ Schemes (not included here):
 | `schemes/known/tensor/3x4x7_tensor.mpl` | `c2ae429b…25c7` | FMM catalogue; scheme by AlphaEvolve (Novikov et al., arXiv:2506.13131) |
 | `schemes/known/tensor/3x3x6_tensor.mpl` | `3e79357c…23ab` | FMM catalogue; scheme by A. V. Smirnov (2013) |
 | `schemes/known/tensor/3x3x8_tensor.mpl` | `732cd97a…e2eb` | FMM catalogue |
-| `schemes/known/tensor/2x4x5_tensor.mpl` | `e03c7743…dd4b` | FMM catalogue; scheme by AlphaEvolve (Novikov et al., arXiv:2506.13131) |
+| `schemes/known/tensor/2x4x5_tensor.mpl` | `e03c7743…dd4b` | FMM catalogue; scheme by AlphaEvolve (Novikov et al., arXiv:2506.13131). arXiv:2602.13171 treats a 2x4x5:32 scheme attributed to Hopcroft and Kerr; whether it is this file is not established |
 | `schemes/known/avivorly/2x8x8_m96_Q.json` | `ed5d78fe…0ca8` | A. Orly, https://github.com/avivorly/matmul-explicit-schemes |
 | `schemes/results/Q/4x4x8_m95_Q.json` | `b0613373…ebc6` | A. Perminov |
 | `schemes/known/avivorly/2x6x7_m65_Z.json` (control) | `3a1cc073…c413` | A. Orly, same repository |
