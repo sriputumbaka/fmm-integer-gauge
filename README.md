@@ -37,7 +37,7 @@ So a non-integer value of some I proves that NO scheme equivalent under trivial 
 | 4x4x8, rank 95 (Perminov) | a(6,16,16) a(16,6,6) | -39/16 (single implementation only) |
 
 The last row is marked "single implementation only" in the original result note. In this repository
-both programs evaluate it and agree; see `CHECKLIST.md`.
+both programs evaluate it and agree; see `VERIFY-OUTPUT.md`.
 
 ## What this does and does not show
 
