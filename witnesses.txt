@@ -1,0 +1,9 @@
+# One witness per line:  label | file (path inside the scheme collection) | S | sigma(S) | tau(S)
+# Indices are 0-based product numbers in file order.  The witness is  prod_i a(S[i], sigma[i], tau[i]),
+# a(s,t,u) = tr(U_s V_t W_u).  sigma and tau must be permutations of S.
+3x4x7 rank 63 | schemes/known/tensor/3x4x7_tensor.mpl | 13 | 13 | 13
+3x3x6 rank 40 | schemes/known/tensor/3x3x6_tensor.mpl | 0 | 0 | 0
+3x3x8 rank 55 | schemes/known/tensor/3x3x8_tensor.mpl | 15 | 15 | 15
+2x4x5 rank 32 | schemes/known/tensor/2x4x5_tensor.mpl | 0 11 | 0 11 | 11 0
+2x8x8 rank 96 | schemes/known/avivorly/2x8x8_m96_Q.json | 35 13 5 37 | 13 37 5 35 | 5 37 13 35
+4x4x8 rank 95 | schemes/results/Q/4x4x8_m95_Q.json | 5 15 | 15 5 | 15 5
